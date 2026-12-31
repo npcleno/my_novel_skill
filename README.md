@@ -1,6 +1,6 @@
 # my-novel：个人小说创作与扒榜技能（安装说明）
 
-> 版本 v1.7.0 ｜ 更新日期 2026-12-31
+> 版本 v1.8.0 ｜ 更新日期 2026-12-31
 > 一句话：把 story-* 写作技能按个人规则编排起来的总控层——个人规则库 + 对话写法 + 扒榜规范 + 开书前自检 + 规则同步协议。
 
 ---
@@ -77,7 +77,7 @@ python3 ~/.codebuddy/skills/my-novel/scripts/check-dialogue.py ~/某章节.md
 | A 写作总则 | 先读规则库、停点不越界、歧义先复述、揭底后机制须交代、改事实必回查全书 | W-01~W-06 |
 | B 对话规则 | 三不三要、万能公式、禁裸标签、语言指纹、口语化、交付前跑脚本与格式体检 | D-01~D-10 |
 | C 扒榜规则 | 单本不算趋势、不跨平台比、不编数据、事实/推断/假设分层、默认番茄 | S-01~S-07 |
-| D 交付协作 | 只做授权范围、交付说明写清改动与停点、确认后才改规则库、改版即同步资料库、不承诺过检测 | C-01~C-06 |
+| D 交付协作 | 只做授权范围、交付说明写清改动与停点、确认后才改规则库、改版即同步资料库、不承诺过检测、多机 git 同步 | C-01~C-07 |
 | E 禁止项 | 不虚构数据、不照搬模板、不擅自改规则 | X-01~X-03 |
 | F 开书前自检 | 防签约驳回 10 项：前三节节奏、爽点密度、冲突不节内化解、机制贯穿、女主输不起、男主不兜底、反派真威胁、揭底后升级、单一基调、段落节奏 | Q-01~Q-10 |
 | G 长篇规则 | 心法五篇：主执念立项、开篇三件事、六种落差、不靠降智、三层人格+内在矛盾、锚点配角、成长写心境、感情双向代价、高潮后蓄势、伏笔三层、代价法则、主线不漂移、留白闭环、对抗戏不话疗、叙事不循环、对话占比≤40% | L-01~L-16 |
@@ -88,20 +88,19 @@ python3 ~/.codebuddy/skills/my-novel/scripts/check-dialogue.py ~/某章节.md
 - 如果你在新电脑上调整了规则，改完把新版 `my-novel/` 重新打包即可：整个文件夹就是完整技能，无注册表、无隐藏状态。
 - 想清空重来：删掉 `my-novel/` 文件夹即可；规则库想保留就备份 `references/rulebook.md` 和 `references/changelog.md`。
 
-## 7.1 多机同步（git，推荐）
+## 7.1 多机同步（git）
 
-`~/.codebuddy/skills/my-novel/` 本身就是一个 git 仓库（首个提交为 v1.7.0）。两台电脑同步做法：
+`~/.codebuddy/skills/my-novel/` 本身就是一个 git 仓库，远端是 GitHub 的 `npcleno/my_novel_skill`（`main` 分支）。
 
-1. 建一个**私有**远端仓库（GitHub / Gitee / 工蜂均可），把本目录推上去：
-   `git remote add origin <仓库地址> && git push -u origin main`
-2. 另一台电脑（已装过的话，先备份自己改过的文件再替换目录）：
-   `git clone <仓库地址> ~/.codebuddy/skills/my-novel`
-3. 之后每台电脑的日常：
-   `git pull --rebase` → 改规则 → `git add -A && git commit -m "..." && git push`
-4. 约定：改动前先 `git pull`；改完升版本号（`SKILL.md` 的 `version` + `rulebook.md` 顶部版本）并往 `changelog.md` 追加一行，changelog 只追加不删；如果两边撞了同一版本号，合并后升一版，两条记录都保留。
-5. 需要再发资料库发布包时，打包要排除 `.git`：
+1. 另一台电脑第一次装（已有旧目录先备份）：
+   `mv ~/.codebuddy/skills/my-novel ~/.codebuddy/skills/my-novel.bak`
+   `git clone https://github.com/npcleno/my_novel_skill.git ~/.codebuddy/skills/my-novel`
+2. 之后每台电脑的日常：
+   `git pull` → 改规则 → 升版本号 → `changelog.md` 追加一行 → `git add -A && git commit -m "..." && git push`
+3. 约定：改动前先 `git pull`；版本号同时升 `SKILL.md` 的 `version` 和 `rulebook.md` 顶部；changelog 只追加不删；两边撞了同一版本号，合并后升一版、两条记录都保留；推送时要认证就用 GitHub 账号登录，令牌不写进仓库或 `.git/config`。
+4. 每次改版后仍按 C-05 打包发资料库，打包要排除 `.git`：
    `zip -r -X my-novel-skill.zip my-novel -x "*.git*" -x "*__pycache__*" -x "*.pyc"`
 
 ## 8. 版本记录
 
-见 `references/changelog.md`。当前 v1.7.0（2026-12-31）：新增 D-10 交付前格式体检、C-06 不承诺过检测、G 区 L-14~L-16（借鉴 fanqie-novel-skill 实测教训）。
+见 `references/changelog.md`。当前 v1.8.0（2026-12-31）：新增 C-07 多机 git 同步（远端 npcleno/my_novel_skill）。

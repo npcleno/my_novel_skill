@@ -1,6 +1,6 @@
 ---
 name: my-novel
-version: 1.7.0
+version: 1.8.0
 description: "个人小说创作与扒榜技能。负责把已安装的 story-* 技能按个人规则编排使用：写长篇/短篇、扒榜/扫榜选题、拆文、去AI味、审稿，并按确认后的反馈持续沉淀个人规则。触发方式：/my-novel、/写小说、/扒榜、/扫榜、「按我的规则写」「扒一下这个榜」「记住这条规则」「以后写对话都……」；也可在其他写作请求中作为个人规则层被调用。"
 ---
 
@@ -133,6 +133,7 @@ cat "<章节文件.md>" | python3 "<本技能目录>/scripts/check-dialogue.py"
 **硬约束**：没有用户明确确认，不改 `rulebook.md`；涉及删除或覆盖既有规则时，先列出冲突项让用户选择「替换 / 加例外 / 保留旧规则」。
 
 6. 改版并升级版本号后，按 C-05 直接同步资料库：重打包固定名 `my-novel-skill.zip` → 覆盖「个人写作助手skill」文件夹内既有压缩包节点 → 同步覆盖「my-novel-安装说明」在线文档；不新建节点、不再先问。
+7. 多机 git 同步（C-07）：`my-novel` 目录即 git 仓库，远端 `https://github.com/npcleno/my_novel_skill.git`（main）。改规则前先 `git pull` → 改完升版本号、`changelog.md` 只追加 → `git commit` 并 `git push` → 再按第 6 步打包发资料库（打包排除 `.git`）。
 
 ## 六、目录与文件
 
