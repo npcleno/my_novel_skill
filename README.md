@@ -1,6 +1,6 @@
 # my-novel：个人小说创作与扒榜技能（安装说明）
 
-> 版本 v1.8.0 ｜ 更新日期 2026-12-31
+> 版本 v1.12.0 ｜ 更新日期 2026-12-31
 > 一句话：把 story-* 写作技能按个人规则编排起来的总控层——个人规则库 + 对话写法 + 扒榜规范 + 开书前自检 + 规则同步协议。
 
 ---
@@ -12,7 +12,9 @@ my-novel/
 ├── SKILL.md                    # 总控与路由（入口）
 ├── README.md                   # 本安装说明
 ├── references/
-│   ├── rulebook.md             # 个人规则库（W/D/S/C/X/Q 六区，开工必读）
+│   ├── rulebook.md             # 个人规则库（W/D/S/C/X/Q/G 七区，开工必读）
+│   ├── experience-long.md      # 长篇经验库（LE-01~LE-06：完本签约、书名、读者画像、前三章）
+│   ├── experience-short.md     # 短篇经验库（SE-01~SE-14：平台口径、导语格式、修改经验、平台分流）
 │   ├── dialogue-craft.md       # 对话写法手册（公式、模板、词表）
 │   ├── ranking-scan.md         # 扒榜输出规范
 │   ├── rule-evolution.md       # 反馈→规则的沉淀协议
@@ -38,7 +40,8 @@ my-novel/
 
 | 工具 | skills 目录 | 解压后应看到 |
 |---|---|---|
-| WorkBuddy / CodeBuddy | `~/.codebuddy/skills/` | `~/.codebuddy/skills/my-novel/SKILL.md` |
+| WorkBuddy | `~/.workbuddy/skills/` | `~/.workbuddy/skills/my-novel/SKILL.md` |
+| CodeBuddy | `~/.codebuddy/skills/` | `~/.codebuddy/skills/my-novel/SKILL.md` |
 | Claude Code 等 Agent Skills 工具 | `~/.claude/skills/` | `~/.claude/skills/my-novel/SKILL.md` |
 
 - Windows 的 `~` 一般是 `C:\Users\<用户名>`。
@@ -74,13 +77,15 @@ python3 ~/.codebuddy/skills/my-novel/scripts/check-dialogue.py ~/某章节.md
 
 | 分区 | 内容 | 编号 |
 |---|---|---|
-| A 写作总则 | 先读规则库、停点不越界、歧义先复述、揭底后机制须交代、改事实必回查全书 | W-01~W-06 |
+| A 写作总则 | 先读规则库、停点不越界、歧义先复述、揭底后机制须交代、改事实必回查全书、改前读上下文、改后核落地、交付前五项回查与语病自查、概括句落地 | W-01~W-11 |
 | B 对话规则 | 三不三要、万能公式、禁裸标签、语言指纹、口语化、交付前跑脚本与格式体检 | D-01~D-10 |
 | C 扒榜规则 | 单本不算趋势、不跨平台比、不编数据、事实/推断/假设分层、默认番茄 | S-01~S-07 |
-| D 交付协作 | 只做授权范围、交付说明写清改动与停点、确认后才改规则库、改版即同步资料库、不承诺过检测、多机 git 同步 | C-01~C-07 |
+| D 交付协作 | 只做授权范围、交付说明写清改动与停点、确认后才改规则库、经本技能编排、派生交付物同回合同步、规范中文标点、短篇平台分流（爽文番茄／悲文盐言）、改版即同步资料库、不承诺过检测、多机 git 同步 | C-01~C-11 |
 | E 禁止项 | 不虚构数据、不照搬模板、不擅自改规则 | X-01~X-03 |
 | F 开书前自检 | 防签约驳回 10 项：前三节节奏、爽点密度、冲突不节内化解、机制贯穿、女主输不起、男主不兜底、反派真威胁、揭底后升级、单一基调、段落节奏 | Q-01~Q-10 |
 | G 长篇规则 | 心法五篇：主执念立项、开篇三件事、六种落差、不靠降智、三层人格+内在矛盾、锚点配角、成长写心境、感情双向代价、高潮后蓄势、伏笔三层、代价法则、主线不漂移、留白闭环、对抗戏不话疗、叙事不循环、对话占比≤40% | L-01~L-16 |
+| 经验库（长篇） | 完本签约内投、书名信息量、读者画像与情绪配置、前三章重点与 AI 稿精修、同质化微创新 | LE-01~LE-06 |
+| 经验库（短篇） | 番茄短故事与 ONE 口径、番茄粘贴格式与导语、版面节奏、书名口径、签约弱势项、实战校准索引、投稿交付边界、修改经验、平台默认分流 | SE-01~SE-14 |
 
 ## 7. 迁移到新电脑后要注意
 
@@ -90,7 +95,7 @@ python3 ~/.codebuddy/skills/my-novel/scripts/check-dialogue.py ~/某章节.md
 
 ## 7.1 多机同步（git）
 
-`~/.codebuddy/skills/my-novel/` 本身就是一个 git 仓库，远端是 GitHub 的 `npcleno/my_novel_skill`（`main` 分支）。
+`my-novel/` 目录本身就是一个 git 仓库（WorkBuddy 下是 `~/.workbuddy/skills/my-novel/`，CodeBuddy / Claude Code 下是各自 skills 目录里的 `my-novel/`），远端是 GitHub 的 `npcleno/my_novel_skill`（`main` 分支）。对应规则 C-11（远端 v1.8 编号为 C-07）。
 
 1. 另一台电脑第一次装（已有旧目录先备份）：
    `mv ~/.codebuddy/skills/my-novel ~/.codebuddy/skills/my-novel.bak`
@@ -98,9 +103,9 @@ python3 ~/.codebuddy/skills/my-novel/scripts/check-dialogue.py ~/某章节.md
 2. 之后每台电脑的日常：
    `git pull` → 改规则 → 升版本号 → `changelog.md` 追加一行 → `git add -A && git commit -m "..." && git push`
 3. 约定：改动前先 `git pull`；版本号同时升 `SKILL.md` 的 `version` 和 `rulebook.md` 顶部；changelog 只追加不删；两边撞了同一版本号，合并后升一版、两条记录都保留；推送时要认证就用 GitHub 账号登录，令牌不写进仓库或 `.git/config`。
-4. 每次改版后仍按 C-05 打包发资料库，打包要排除 `.git`：
+4. 每次改版后仍按 C-09 打包发资料库，打包要排除 `.git`：
    `zip -r -X my-novel-skill.zip my-novel -x "*.git*" -x "*__pycache__*" -x "*.pyc"`
 
 ## 8. 版本记录
 
-见 `references/changelog.md`。当前 v1.8.0（2026-12-31）：新增 C-07 多机 git 同步（远端 npcleno/my_novel_skill）。
+见 `references/changelog.md`。当前 v1.12.0（2026-12-31）：合并远端 v1.8.0（D-10、G 区长篇规则 L-01~L-16、C-09 资料库同步、C-10 不承诺过检测、C-11 多机 git 同步、新版 check-dialogue.py）与本机 v1.11（W-07~W-11、C-05~C-08、两套经验库）。
