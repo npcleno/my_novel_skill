@@ -48,7 +48,7 @@ my-novel/
 
 ```bash
 mkdir -p ~/.codebuddy/skills
-unzip my-novel-v1.4.0.zip -d ~/.codebuddy/skills/
+unzip my-novel-skill.zip -d ~/.codebuddy/skills/   # 资料库「个人写作助手skill」文件夹里的固定包名
 # 或先解压到临时目录，再把 my-novel 文件夹整体复制过去
 ```
 
@@ -87,6 +87,20 @@ python3 ~/.codebuddy/skills/my-novel/scripts/check-dialogue.py ~/某章节.md
 - 规则库只记通用写法规矩，不依赖某本书的文件；已有书稿请单独拷贝项目目录（`设定.md` / `小节大纲.md` / `正文.md`）。
 - 如果你在新电脑上调整了规则，改完把新版 `my-novel/` 重新打包即可：整个文件夹就是完整技能，无注册表、无隐藏状态。
 - 想清空重来：删掉 `my-novel/` 文件夹即可；规则库想保留就备份 `references/rulebook.md` 和 `references/changelog.md`。
+
+## 7.1 多机同步（git，推荐）
+
+`~/.codebuddy/skills/my-novel/` 本身就是一个 git 仓库（首个提交为 v1.7.0）。两台电脑同步做法：
+
+1. 建一个**私有**远端仓库（GitHub / Gitee / 工蜂均可），把本目录推上去：
+   `git remote add origin <仓库地址> && git push -u origin main`
+2. 另一台电脑（已装过的话，先备份自己改过的文件再替换目录）：
+   `git clone <仓库地址> ~/.codebuddy/skills/my-novel`
+3. 之后每台电脑的日常：
+   `git pull --rebase` → 改规则 → `git add -A && git commit -m "..." && git push`
+4. 约定：改动前先 `git pull`；改完升版本号（`SKILL.md` 的 `version` + `rulebook.md` 顶部版本）并往 `changelog.md` 追加一行，changelog 只追加不删；如果两边撞了同一版本号，合并后升一版，两条记录都保留。
+5. 需要再发资料库发布包时，打包要排除 `.git`：
+   `zip -r -X my-novel-skill.zip my-novel -x "*.git*" -x "*__pycache__*" -x "*.pyc"`
 
 ## 8. 版本记录
 
